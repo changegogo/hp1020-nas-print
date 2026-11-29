@@ -1,0 +1,13 @@
+services:
+  feishu-print:
+    build: .
+    container_name: feishu-print
+    restart: always
+    network_mode: host
+    environment:
+      - TZ=Asia/Shanghai
+      # 桥接容器与 CUPS 同为 host 网络，用 localhost:631 连接 CUPS 队列
+      - CUPS_SERVER=localhost:631
+    volumes:
+      # config.json 放同目录，改配置后重启容器即可生效，无需重建镜像
+      - ./config.json:/app/config.json:ro

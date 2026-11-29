@@ -1,0 +1,8 @@
+{
+  "app_id": "cli_xxxxxxxxxxxxxxxx",
+  "app_secret": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "printer_name": "HP1020",
+  "allowed_ext": [".pdf", ".png", ".jpg", ".jpeg", ".txt", ".doc", ".docx", ".xls", ".xlsx", ".ppt", ".pptx"],
+  "auto_print": true,
+  "reply_on_print": true
+}

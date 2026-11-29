@@ -1,0 +1,19 @@
+# 飞书应用密钥，绝对不能提交
+feishu/config.json
+**/config.json
+!feishu/config.example.json
+
+# 打印机固件（版权原因不入库，按 docs/02 自行获取）
+*.dl
+*.img
+
+# 运行产物
+*.log
+.usb-state
+.inject.lock
+*.b64
+
+# Python / 编辑器
+__pycache__/
+*.pyc
+.DS_Store

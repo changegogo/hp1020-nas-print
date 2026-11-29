@@ -1,0 +1,22 @@
+# 绿联 DH4300 Plus + HP LaserJet 1020 Plus 局域网打印
+# 干净版：纯 CUPS 容器，不含任何 backend wrapper 实验。
+# 固件注入走宿主机 cron（复用已验证成功的 libusb 注入命令），不碰 CUPS backend。
+services:
+  cups:
+    image: anujdatar/cups:latest
+    container_name: cups
+    restart: always
+    privileged: true
+    network_mode: host
+    devices:
+      # 关键：绿联 UGOS Pro 上必须映射整个 /dev/bus（/dev/bus/usb 子目录不生效）
+      # 且容器创建那一刻打印机必须已插好开机，否则设备节点拍不进容器
+      - /dev/bus:/dev/bus
+    volumes:
+      - /var/run/dbus:/var/run/dbus
+      - ./config:/etc/cups
+      - ./firmware:/usr/share/foo2zjs/firmware
+    environment:
+      - CUPSADMIN=admin
+      - CUPSPASSWORD=CHANGE_ME_SET_YOUR_OWN
+      - TZ=Asia/Shanghai
